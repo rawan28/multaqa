@@ -102,7 +102,8 @@ export default async function(req: Request): Promise<Response> {
       const subject = "تسجيل أخصائي جديد في مُلتقى";
       const specialtyNames = specialties.map((s: any) => s.name).join("، ");
       const body = `تم تسجيل أخصائي جديد في المنصة بانتظار التحقق:\n\nالاسم: ${profile.full_legal_name}\nعنوان المهنة: ${profile.profession_title}\nالتخصصات: ${specialtyNames}\nرقم الرخصة: ${profile.license_number}\nالموقع: ${profile.location}\nسنوات الخبرة: ${profile.years_experience}\n\nرابط المراجعة: https://judicious-mind-connect-path.base44.app/admin/verifications`;
-      await base44.asServiceRole.integrations.Core.SendEmail({ to: notifyEmail, subject, body });
+      const EMAILS_PAUSED = true;
+      if (!EMAILS_PAUSED) await base44.asServiceRole.integrations.Core.SendEmail({ to: notifyEmail, subject, body });
     } catch (emailError) {
       // Email send failure should not block the registration flow
     }

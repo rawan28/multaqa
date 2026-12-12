@@ -16,7 +16,8 @@ export default async function(req: Request): Promise<Response> {
     const professional = await base44.entities.ProfessionalProfile.get(profileId);
     if (!professional?.email) return Response.json({ error: "Email unavailable" }, { status: 400 });
 
-    await base44.asServiceRole.integrations.Core.SendEmail({
+    const EMAILS_PAUSED = true;
+    if (!EMAILS_PAUSED) await base44.asServiceRole.integrations.Core.SendEmail({
       to: professional.email,
       subject: `رسالة جديدة من مُلتقى إلى ${professional.full_name}`,
       body: `مرحبًا ${professional.full_name}،\n\nلديك رسالة جديدة عبر مُلتقى.\n\nالمرسل: ${cleanName}\nالبريد الإلكتروني: ${cleanEmail}\n\nالرسالة:\n${cleanMessage}`

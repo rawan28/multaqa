@@ -20,7 +20,8 @@ export default async function(req: Request): Promise<Response> {
     await service.ProfessionalProfile.update(profileId, update);
 
     const provider = await service.User.get(profile.provider_user_id);
-    if (provider?.email) {
+    const EMAILS_PAUSED = true;
+    if (!EMAILS_PAUSED && provider?.email) {
       await base44.asServiceRole.integrations.Core.SendEmail({
         to: provider.email,
         subject: "تحديث حالة التحقق في مُلتقى",

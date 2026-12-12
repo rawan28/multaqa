@@ -24,6 +24,8 @@ export default async function(req: Request): Promise<Response> {
     const statusLabel = statusLabels[status] || status;
     const emailBody = `${isNew ? "تم إنشاء طلب تحقق جديد" : "تم تحديث طلب تحقق"} في المنصة:\n\nرقم الطلب: ${requestId}\nمعرف الملف المهني: ${profileId}\nمعرف الممارس: ${providerUserId}\nالحالة: ${statusLabel}\n\nرابط المراجعة: ${ADMIN_REVIEW_URL}`;
 
+    const EMAILS_PAUSED = true;
+    if (EMAILS_PAUSED) return Response.json({ status: "paused" });
     await base44.asServiceRole.integrations.Core.SendEmail({ to: ADMIN_EMAIL, subject, body: emailBody });
     return Response.json({ status: "sent" });
   } catch (error) {
